@@ -111,7 +111,7 @@ def open_game_over_popup(outcome):
 left, right = st.columns(2)
 
 with left:
-    webrtc_streamer(key="camera", video_frame_callback=process_frame)
+    webrtc_streamer(key="camera", video_frame_callback=process_frame, media_stream_constraints={"video":True, "audio":False})
 
 with right:
     if st.button("How to play?", use_container_width=True):
@@ -122,7 +122,6 @@ with right:
 
         with shared_data.lock:
             player_choice = shared_data.player_choice
-        
         
         print("player choice is now",player_choice)
 
