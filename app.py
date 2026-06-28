@@ -80,7 +80,6 @@ def process_frame(img):
 
     with shared_data.lock:
         shared_data.player_choice = player_choice
-        print("player choice is",shared_data.player_choice)
 
     return av.VideoFrame.from_ndarray(annotated_frame, format="bgr24")
 
@@ -122,8 +121,6 @@ with right:
 
         with shared_data.lock:
             player_choice = shared_data.player_choice
-        
-        print("player choice is now",player_choice)
 
         # If we detected a move
         if player_choice != "":
